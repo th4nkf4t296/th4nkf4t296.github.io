@@ -40,7 +40,7 @@ function rgba(hex, a) {
 function startFallback2D(canvas) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduced = document.documentElement.dataset.motion === "off";
   let w = 0, h = 0, scrollPct = 0;
   let moodKey = MOODS[document.documentElement.dataset.mood] ? document.documentElement.dataset.mood : "aurora";
   const stars = Array.from({ length: 160 }, (_, i) => ({
@@ -376,7 +376,7 @@ const STAR_FRAG = /* glsl */ `
 async function init3D() {
   const canvas = document.getElementById("space-canvas");
   if (!canvas) return;
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduced = document.documentElement.dataset.motion === "off";
 
   let THREE, EffectComposer, RenderPass, UnrealBloomPass, OutputPass;
   try {

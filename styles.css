@@ -698,8 +698,9 @@ h1, h2, h3, h4 { font-family: var(--display); color: var(--text); margin: 0; tex
   #mood-toggle { padding: 0.38rem; width: 2rem; height: 2rem; justify-content: center; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .line-text, .exhibit, .live-dot { animation: none; }
-  .tilt-card, .button-primary::after { transition: none; }
-}
+html[data-motion="off"] { scroll-behavior: auto; }
+html[data-motion="off"] .line-text,
+html[data-motion="off"] .exhibit,
+html[data-motion="off"] .live-dot { animation: none; }
+html[data-motion="off"] .tilt-card,
+html[data-motion="off"] .button-primary::after { transition: none; }

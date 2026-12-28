@@ -322,7 +322,7 @@
 
   // Pointer-reactive Spotlight Glass & Magnetic Primary Buttons (hover devices only)
   const canHover = matchMedia("(hover: hover)").matches;
-  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reducedMotion = document.documentElement.dataset.motion === "off";
 
   if (canHover) {
     document.querySelectorAll(".spotlight-card").forEach((el) => {
@@ -363,8 +363,7 @@
     const { gsap, ScrollTrigger } = window;
     gsap.registerPlugin(ScrollTrigger);
 
-    const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
+    if (!reducedMotion) {
       gsap.from(".hero-kicker, .hero-role, .profile-summary, .hero-cta, .hero-facts > div", {
         y: 18,
         opacity: 0,
@@ -417,7 +416,7 @@
       });
 
       document.fonts?.ready.then(() => ScrollTrigger.refresh());
-    });
+    }
   };
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initMotion, { once: true });
