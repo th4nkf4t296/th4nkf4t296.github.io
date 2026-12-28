@@ -9,12 +9,13 @@
       nav_skills: "Kỹ năng",
       nav_about: "Về tôi",
       nav_contact: "Liên hệ",
+      hero_kicker: "HUIT · GPA 3.5 / 4.0 · Sẵn sàng thực tập",
       hero_role: "Sinh viên CNTT · Full Stack & .NET Developer",
       hero_summary:
         "Sinh viên năm ba ngành Công nghệ Thông tin tại HUIT (GPA 3.5/4.0). Tập trung xây dựng ứng dụng web ASP.NET MVC, phần mềm desktop WPF và cơ sở dữ liệu SQL Server tinh gọn, chặt chẽ ràng buộc và sẵn sàng cho thực tế.",
       hero_cta_primary: "Khám phá đồ án 3D",
       hero_cta_secondary: "GitHub (@th4nkf4t296)",
-      hero_drag_hint: "Kéo màn hình để xoay khối 3D",
+      hero_drag_hint: "Kéo hoặc nhấp nền để tương tác khối 3D",
       fact_school_label: "Trường học",
       fact_gpa_label: "Điểm GPA",
       fact_tech_label: "Trọng tâm",
@@ -87,12 +88,13 @@
       nav_skills: "Skills",
       nav_about: "About",
       nav_contact: "Contact",
+      hero_kicker: "HUIT · GPA 3.5 / 4.0 · Open to internships",
       hero_role: "IT Student · Full Stack & .NET Developer",
       hero_summary:
         "Third-year Information Technology student at HUIT (GPA 3.5/4.0). Building clean, tightly validated ASP.NET MVC web apps, C# WPF desktop software, and SQL Server systems ready for real-world use.",
       hero_cta_primary: "Explore 3D work",
       hero_cta_secondary: "GitHub (@th4nkf4t296)",
-      hero_drag_hint: "Drag anywhere to rotate the 3D sculpture",
+      hero_drag_hint: "Drag or click backdrop to interact with 3D",
       fact_school_label: "University",
       fact_gpa_label: "GPA",
       fact_tech_label: "Focus",
@@ -241,8 +243,12 @@
     },
   };
 
+  const MOOD_ORDER = ["aurora", "solaris", "emerald"];
+  const MOOD_LABELS = { aurora: "Aurora", solaris: "Solaris", emerald: "Emerald" };
   let lang = "vi";
-  let mood = "cyan";
+  let mood = MOOD_ORDER.includes(document.documentElement.dataset.mood)
+    ? document.documentElement.dataset.mood
+    : "aurora";
 
   function applyLang(next) {
     lang = next;
@@ -256,11 +262,12 @@
   }
   document.getElementById("lang-toggle")?.addEventListener("click", () => applyLang(lang === "vi" ? "en" : "vi"));
 
-  // 3D Lighting Mood toggle (Obsidian Cyan <-> Golden Dusk)
+  // 3-Studio Lighting & Palette Mood Cycle (Aurora -> Solaris -> Emerald)
   document.getElementById("mood-toggle")?.addEventListener("click", () => {
-    mood = mood === "cyan" ? "dusk" : "cyan";
+    mood = MOOD_ORDER[(MOOD_ORDER.indexOf(mood) + 1) % MOOD_ORDER.length];
     document.documentElement.dataset.mood = mood;
-    document.getElementById("mood-label").textContent = mood === "cyan" ? "Amber" : "Cyan";
+    const label = document.getElementById("mood-label");
+    if (label) label.textContent = MOOD_LABELS[mood];
     window.dispatchEvent(new CustomEvent("portfolio:mood", { detail: mood }));
   });
 
@@ -313,17 +320,109 @@
   ["case-close", "case-close-btn"].forEach((id) => document.getElementById(id)?.addEventListener("click", () => dialog?.close()));
   dialog?.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
 
-  // Subtle 3D tilt on featured visuals & portrait
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(hover: hover)").matches) {
+  // Pointer-reactive Spotlight Glass & Magnetic Primary Buttons (hover devices only)
+  const canHover = matchMedia("(hover: hover)").matches;
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (canHover) {
+    document.querySelectorAll(".spotlight-card").forEach((el) => {
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", `${(e.clientX - r.left).toFixed(1)}px`);
+        el.style.setProperty("--my", `${(e.clientY - r.top).toFixed(1)}px`);
+      }, { passive: true });
+    });
+  }
+
+  // Subtle 3D tilt on featured visuals & portrait + magnetic CTA
+  if (!reducedMotion && canHover) {
     document.querySelectorAll(".tilt-card").forEach((el) => {
       el.addEventListener("pointermove", (e) => {
         const r = el.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5;
         const y = (e.clientY - r.top) / r.height - 0.5;
-        el.style.transform = `perspective(1200px) rotateY(${x * 8}deg) rotateX(${-y * 7}deg)`;
-      });
+        el.style.transform = `perspective(1200px) rotateY(${(x * 8).toFixed(2)}deg) rotateX(${(-y * 7).toFixed(2)}deg)`;
+      }, { passive: true });
       el.addEventListener("pointerleave", () => { el.style.transform = ""; });
     });
+
+    document.querySelectorAll(".button-primary").forEach((btn) => {
+      btn.addEventListener("pointermove", (e) => {
+        const r = btn.getBoundingClientRect();
+        const dx = ((e.clientX - r.left) / r.width - 0.5) * 10;
+        const dy = ((e.clientY - r.top) / r.height - 0.5) * 10;
+        btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+      }, { passive: true });
+      btn.addEventListener("pointerleave", () => { btn.style.transform = ""; });
+    });
+  }
+
+  // GSAP 3 + ScrollTrigger Choreography (graceful no-op if CDN unavailable)
+  const initMotion = () => {
+    if (!window.gsap || !window.ScrollTrigger) return;
+    const { gsap, ScrollTrigger } = window;
+    gsap.registerPlugin(ScrollTrigger);
+
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(".hero-kicker, .hero-role, .profile-summary, .hero-cta, .hero-facts > div", {
+        y: 18,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.065,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+      });
+
+      gsap.set(".story", { y: 26, opacity: 0 });
+      ScrollTrigger.batch(".story", {
+        start: "top 90%",
+        once: true,
+        onEnter: (batch) => gsap.to(batch, {
+          y: 0,
+          opacity: 1,
+          duration: 0.62,
+          stagger: 0.08,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+        }),
+      });
+
+      gsap.from(".stack-layer", {
+        x: -18,
+        opacity: 0,
+        duration: 0.58,
+        stagger: 0.09,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: ".stack-layers",
+          start: "top 88%",
+          once: true,
+        },
+      });
+
+      gsap.from(".about-portrait, .about-facts > div", {
+        y: 22,
+        opacity: 0,
+        duration: 0.65,
+        stagger: 0.08,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: "#about",
+          start: "top 84%",
+          once: true,
+        },
+      });
+
+      document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    });
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initMotion, { once: true });
+  } else {
+    initMotion();
   }
 
   // Scroll Progress, Active Nav Spy & Skill Highlight

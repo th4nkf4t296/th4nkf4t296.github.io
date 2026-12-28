@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-mood="cyan">
+<html lang="vi" data-mood="aurora">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <script type="importmap">
     {
       "imports": {
@@ -42,11 +42,9 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="hud-btn" id="mood-toggle" title="Đổi ánh sáng 3D" aria-label="Đổi ánh sáng 3D">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
-          </svg>
-          <span id="mood-label">Amber</span>
+        <button type="button" class="hud-btn" id="mood-toggle" title="Đổi bảng màu &amp; ánh sáng 3D" aria-label="Đổi bảng màu &amp; ánh sáng 3D">
+          <span class="mood-dot" aria-hidden="true"></span>
+          <span id="mood-label">Aurora</span>
         </button>
         <button type="button" class="hud-btn" id="lang-toggle">English</button>
         <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu">
@@ -62,6 +60,10 @@
     <!-- 1. HERO (3D Studio Split) -->
     <section id="top" class="hero wrap">
       <div class="hero-copy">
+        <p class="hero-kicker">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span data-i18n="hero_kicker">HUIT · GPA 3.5 / 4.0 · Sẵn sàng thực tập</span>
+        </p>
         <h1 class="hero-title">
           <span class="line-mask"><span class="line-text">Dương Thành Phát</span></span>
         </h1>
@@ -76,15 +78,15 @@
         </div>
 
         <dl class="hero-facts">
-          <div>
+          <div class="spotlight-card">
             <dt data-i18n="fact_school_label">Trường học</dt>
             <dd>HUIT · TP.HCM</dd>
           </div>
-          <div>
+          <div class="spotlight-card">
             <dt data-i18n="fact_gpa_label">Điểm GPA</dt>
             <dd class="accent-num">3.5 / 4.0</dd>
           </div>
-          <div>
+          <div class="spotlight-card">
             <dt data-i18n="fact_tech_label">Trọng tâm</dt>
             <dd>ASP.NET MVC · WPF · SQL · Python</dd>
           </div>
@@ -92,7 +94,7 @@
       </div>
 
       <div class="hero-visual-hint" aria-hidden="true">
-        <span data-i18n="hero_drag_hint">Kéo màn hình để xoay khối 3D</span>
+        <span data-i18n="hero_drag_hint">Kéo hoặc nhấp nền để tương tác khối 3D</span>
       </div>
     </section>
 
@@ -118,7 +120,7 @@
             </div>
           </div>
           <div class="exhibit-visual tilt-card">
-            <div class="frame-shot phonestore-mockup">
+            <div class="frame-shot spotlight-card phonestore-mockup">
               <div class="mock-topbar">
                 <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
                 <span class="mock-title">PhoneStore Pro v2 — Admin Constraints Fixed</span>
@@ -159,7 +161,7 @@
             </div>
           </div>
           <div class="exhibit-visual tilt-card">
-            <div class="frame-shot">
+            <div class="frame-shot spotlight-card">
               <img src="assets/nhasach-preview.svg" alt="Giao diện Quản Lý Nhà Sách WPF" />
             </div>
           </div>
@@ -179,7 +181,7 @@
             </div>
           </div>
           <div class="exhibit-visual tilt-card">
-            <div class="frame-shot">
+            <div class="frame-shot spotlight-card">
               <img src="assets/banhmi-preview.svg" alt="Kiến trúc RBAC 3 tầng Hệ thống Quản Lý Bán Bánh Mì" />
             </div>
           </div>
@@ -208,7 +210,7 @@
         </aside>
 
         <div class="stories">
-          <article class="story tilt-card-soft">
+          <article class="story spotlight-card tilt-card-soft">
             <div class="story-media phonestore-mini">
               <div class="mini-phones">
                 <img src="assets/projects/iphone-16-pro-max.png" alt="iPhone 16 Pro Max" loading="lazy" />
@@ -226,7 +228,7 @@
             <a href="https://github.com/th4nkf4t296/PhoneStorePro-Nhom7" target="_blank" rel="noopener noreferrer" class="story-link">github.com/th4nkf4t296/PhoneStorePro-Nhom7</a>
           </article>
 
-          <article class="story tilt-card-soft">
+          <article class="story spotlight-card tilt-card-soft">
             <div class="story-media"><img src="assets/nhasach-preview.svg" alt="Quản Lý Nhà Sách" loading="lazy" /></div>
             <h3 data-i18n="st2_title">Phần Mềm Quản Lý Nhà Sách</h3>
             <p class="story-meta" data-i18n="st2_meta">Công nghệ .NET · Nhóm 6</p>
@@ -237,7 +239,7 @@
             <a href="https://github.com/th4nkf4t296/QuanLyNhaSach-Nhom6" target="_blank" rel="noopener noreferrer" class="story-link">github.com/th4nkf4t296/QuanLyNhaSach-Nhom6</a>
           </article>
 
-          <article class="story tilt-card-soft">
+          <article class="story spotlight-card tilt-card-soft">
             <div class="story-media"><img src="assets/banhmi-preview.svg" alt="Quản Lý Bán Bánh Mì RBAC" loading="lazy" /></div>
             <h3 data-i18n="st3_title">Hệ Thống Quản Lý Bán Bánh Mì</h3>
             <p class="story-meta" data-i18n="st3_meta">Hệ Quản Trị CSDL · Nhóm 14</p>
@@ -248,7 +250,7 @@
             <a href="https://github.com/th4nkf4t296/QuanLyBanBanhMi-HQTCSDL" target="_blank" rel="noopener noreferrer" class="story-link">github.com/th4nkf4t296/QuanLyBanBanhMi-HQTCSDL</a>
           </article>
 
-          <article class="story tilt-card-soft">
+          <article class="story spotlight-card tilt-card-soft">
             <div class="story-media"><img src="assets/taichinh-preview.svg" alt="Financial Manager Python" loading="lazy" /></div>
             <h3 data-i18n="st4_title">Financial Manager — Quản Lý Tài Chính</h3>
             <p class="story-meta" data-i18n="st4_meta">Lập trình Python · Nhóm 3 (Nhóm trưởng)</p>
@@ -259,7 +261,7 @@
             <a href="https://github.com/th4nkf4t296/QuanLyTaiChinhCaNhan-Python" target="_blank" rel="noopener noreferrer" class="story-link">github.com/th4nkf4t296/QuanLyTaiChinhCaNhan-Python</a>
           </article>
 
-          <article class="story tilt-card-soft">
+          <article class="story spotlight-card tilt-card-soft">
             <div class="story-media"><img src="assets/avl-preview.svg" alt="Từ điển Anh-Việt Cây AVL" loading="lazy" /></div>
             <h3 data-i18n="st5_title">Từ Điển Anh–Việt (Cây AVL C++)</h3>
             <p class="story-meta" data-i18n="st5_meta">Cấu trúc Dữ liệu &amp; Giải thuật · C++</p>
@@ -270,7 +272,7 @@
             <a href="https://github.com/th4nkf4t296/TuDienAnhViet-CayAVL" target="_blank" rel="noopener noreferrer" class="story-link">github.com/th4nkf4t296/TuDienAnhViet-CayAVL</a>
           </article>
 
-          <article class="story tilt-card-soft">
+          <article class="story spotlight-card tilt-card-soft">
             <div class="story-media"><img src="assets/fatstore-preview.svg" alt="FatStore Game Store" loading="lazy" /></div>
             <h3 data-i18n="st6_title">FatStore — Website Cửa Hàng Game</h3>
             <p class="story-meta" data-i18n="st6_meta">Thiết kế Web · HTML5, CSS3 &amp; JS</p>
@@ -288,19 +290,19 @@
     <section id="expertise" class="stack wrap">
       <h2 class="section-title" data-i18n="skills_title">Kỹ năng kỹ thuật</h2>
       <div class="stack-layers">
-        <div class="stack-layer is-active">
+        <div class="stack-layer spotlight-card is-active">
           <h3 data-i18n="sk1_title">Frontend &amp; 3D Web</h3>
           <ul class="plain-list">
             <li>HTML5 / CSS3</li><li>JavaScript (ES Modules)</li><li>Three.js / WebGL</li><li>Bootstrap 5</li><li>WPF / XAML</li><li>Flutter (Dart)</li>
           </ul>
         </div>
-        <div class="stack-layer">
+        <div class="stack-layer spotlight-card">
           <h3 data-i18n="sk2_title">Backend &amp; Cơ sở dữ liệu</h3>
           <ul class="plain-list">
             <li>C# / .NET</li><li>ASP.NET MVC 5</li><li>ASP.NET Web API</li><li>Entity Framework 6</li><li>SQL Server (T-SQL, RBAC)</li><li>Python</li>
           </ul>
         </div>
-        <div class="stack-layer">
+        <div class="stack-layer spotlight-card">
           <h3 data-i18n="sk3_title">Thuật toán &amp; Kỹ thuật phần mềm</h3>
           <ul class="plain-list">
             <li>C / C++ (AVL Tree)</li><li>Validation &amp; Transactions</li><li>Git / GitHub</li><li>Visual Studio</li><li>RESTful API</li><li>Crystal Reports</li>
@@ -324,15 +326,15 @@
           </p>
 
           <dl class="about-facts">
-            <div>
+            <div class="spotlight-card">
               <dt>3.5<span class="fact-denom">/4.0</span></dt>
               <dd data-i18n="about_gpa_desc">Điểm trung bình tích lũy (GPA)</dd>
             </div>
-            <div>
+            <div class="spotlight-card">
               <dt>HUIT</dt>
               <dd data-i18n="about_fact1">Công nghệ Thông tin, 2024–2028</dd>
             </div>
-            <div>
+            <div class="spotlight-card">
               <dt>6+</dt>
               <dd data-i18n="about_fact2">Đồ án chuẩn hóa trên GitHub</dd>
             </div>
@@ -341,7 +343,7 @@
           <a href="https://github.com/th4nkf4t296" target="_blank" rel="noopener noreferrer" class="text-link" data-i18n="about_link">Xem kho mã nguồn trên GitHub</a>
         </div>
 
-        <figure class="about-portrait tilt-card">
+        <figure class="about-portrait spotlight-card tilt-card">
           <div class="portrait-frame">
             <img src="assets/portrait.jpg" alt="Chân dung Dương Thành Phát với máy ảnh Konica" loading="lazy" />
           </div>
@@ -397,7 +399,9 @@
     </div>
   </dialog>
 
-  <script type="module" src="scene3d.js"></script>
-  <script src="app.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="scene3d.js?v=4"></script>
+  <script defer src="app.js?v=4"></script>
 </body>
 </html>
