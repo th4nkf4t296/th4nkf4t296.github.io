@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="960" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#091326"/>
+      <stop offset="1" stop-color="#050a16"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7cc8ff"/>
+      <stop offset="1" stop-color="#5b8cff"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <circle cx="820" cy="80" r="240" fill="#2b5fe6" fill-opacity="0.14"/>
+  <!-- Window Chrome -->
+  <rect x="36" y="34" width="888" height="532" rx="14" fill="#0d1628" stroke="#27354f" stroke-width="2"/>
+  <rect x="36" y="34" width="888" height="44" rx="14" fill="#111a2d"/>
+  <rect x="36" y="64" width="888" height="14" fill="#111a2d"/>
+  <circle cx="64" cy="56" r="6" fill="#ff5f57"/>
+  <circle cx="84" cy="56" r="6" fill="#febc2e"/>
+  <circle cx="104" cy="56" r="6" fill="#28c840"/>
+  <text x="132" y="61" font-family="sans-serif" font-size="13" fill="#a5b6cc" font-weight="600">QuanLyNhaSach — C# WPF · EF6 · Crystal Reports</text>
+  <!-- Sidebar -->
+  <rect x="36" y="78" width="204" height="488" fill="#0a1222"/>
+  <line x1="240" y1="78" x2="240" y2="566" stroke="#27354f" stroke-width="1.5"/>
+  <text x="64" y="118" font-family="sans-serif" font-size="18" fill="#f3f8ff" font-weight="800">BOOKSTORE</text>
+  <text x="64" y="138" font-family="sans-serif" font-size="11" fill="#7cc8ff" font-weight="600">NHÓM 6 · .NET</text>
+  <rect x="52" y="168" width="172" height="40" rx="8" fill="#7cc8ff" fill-opacity="0.15" stroke="#7cc8ff" stroke-opacity="0.35"/>
+  <text x="72" y="193" font-family="sans-serif" font-size="13" fill="#7cc8ff" font-weight="600">Bán Sách &amp; Hóa Đơn</text>
+  <text x="72" y="238" font-family="sans-serif" font-size="13" fill="#a5b6cc">Quản Lý Kho Sách</text>
+  <text x="72" y="278" font-family="sans-serif" font-size="13" fill="#a5b6cc">Thể Loại &amp; NXB</text>
+  <text x="72" y="318" font-family="sans-serif" font-size="13" fill="#a5b6cc">Hóa Đơn Nhập Hàng</text>
+  <text x="72" y="358" font-family="sans-serif" font-size="13" fill="#a5b6cc">Nhân Viên (RBAC)</text>
+  <text x="72" y="398" font-family="sans-serif" font-size="13" fill="#a5b6cc">Báo Cáo Crystal</text>
+  <rect x="56" y="492" width="164" height="50" rx="10" fill="#111a2d" stroke="#27354f"/>
+  <text x="72" y="514" font-family="sans-serif" font-size="11" fill="#a5b6cc">Vai trò đăng nhập</text>
+  <text x="72" y="532" font-family="sans-serif" font-size="12" fill="#7cc8ff" font-weight="700">Admin · Bán hàng · Kho</text>
+  <!-- Top KPI Cards -->
+  <rect x="268" y="102" width="194" height="92" rx="10" fill="#111a2d" stroke="#27354f"/>
+  <text x="288" y="130" font-family="sans-serif" font-size="12" fill="#a5b6cc">Tổng đầu sách</text>
+  <text x="288" y="168" font-family="sans-serif" font-size="30" fill="#f3f8ff" font-weight="700">1,248</text>
+  <rect x="480" y="102" width="194" height="92" rx="10" fill="#111a2d" stroke="#27354f"/>
+  <text x="500" y="130" font-family="sans-serif" font-size="12" fill="#a5b6cc">Hóa đơn hôm nay</text>
+  <text x="500" y="168" font-family="sans-serif" font-size="30" fill="#7cc8ff" font-weight="700">64</text>
+  <rect x="692" y="102" width="204" height="92" rx="10" fill="#111a2d" stroke="#27354f"/>
+  <text x="712" y="130" font-family="sans-serif" font-size="12" fill="#a5b6cc">Doanh thu tháng</text>
+  <text x="712" y="168" font-family="sans-serif" font-size="26" fill="#5ce1b8" font-weight="700">142.8M₫</text>
+  <!-- Table -->
+  <rect x="268" y="218" width="628" height="320" rx="10" fill="#111a2d" stroke="#27354f"/>
+  <text x="292" y="252" font-family="sans-serif" font-size="15" fill="#f3f8ff" font-weight="700">Danh mục sách &amp; Hóa đơn bán</text>
+  <rect x="734" y="232" width="140" height="30" rx="15" fill="url(#accent)"/>
+  <text x="804" y="251" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#04182b" font-weight="700">+ Lập hóa đơn</text>
+  <line x1="268" y1="276" x2="896" y2="276" stroke="#27354f"/>
+  <text x="292" y="302" font-family="sans-serif" font-size="11" fill="#a5b6cc" font-weight="600">MÃ SÁCH</text>
+  <text x="380" y="302" font-family="sans-serif" font-size="11" fill="#a5b6cc" font-weight="600">TÊN SÁCH</text>
+  <text x="640" y="302" font-family="sans-serif" font-size="11" fill="#a5b6cc" font-weight="600">THỂ LOẠI</text>
+  <text x="795" y="302" font-family="sans-serif" font-size="11" fill="#a5b6cc" font-weight="600">GIÁ BÁN</text>
+  <!-- Rows -->
+  <rect x="284" y="318" width="596" height="44" rx="6" fill="#1a263f" fill-opacity="0.6"/>
+  <text x="292" y="345" font-family="monospace" font-size="12" fill="#7cc8ff">BK-0102</text>
+  <text x="380" y="345" font-family="sans-serif" font-size="13" fill="#f3f8ff">Lập Trình C# &amp; .NET Framework</text>
+  <text x="640" y="345" font-family="sans-serif" font-size="12" fill="#cfdcec">Công nghệ</text>
+  <text x="795" y="345" font-family="sans-serif" font-size="13" fill="#7cc8ff" font-weight="700">185,000₫</text>
+  <text x="292" y="395" font-family="monospace" font-size="12" fill="#7cc8ff">BK-0118</text>
+  <text x="380" y="395" font-family="sans-serif" font-size="13" fill="#f3f8ff">Clean Code — Mã Sạch</text>
+  <text x="640" y="395" font-family="sans-serif" font-size="12" fill="#cfdcec">Kỹ năng IT</text>
+  <text x="795" y="395" font-family="sans-serif" font-size="13" fill="#7cc8ff" font-weight="700">240,000₫</text>
+  <rect x="284" y="418" width="596" height="44" rx="6" fill="#1a263f" fill-opacity="0.45"/>
+  <text x="292" y="445" font-family="monospace" font-size="12" fill="#7cc8ff">BK-0205</text>
+  <text x="380" y="445" font-family="sans-serif" font-size="13" fill="#f3f8ff">Thiết Kế Cơ Sở Dữ Liệu SQL</text>
+  <text x="640" y="445" font-family="sans-serif" font-size="12" fill="#cfdcec">Giáo trình</text>
+  <text x="795" y="445" font-family="sans-serif" font-size="13" fill="#7cc8ff" font-weight="700">135,000₫</text>
+  <text x="292" y="495" font-family="monospace" font-size="12" fill="#7cc8ff">BK-0311</text>
+  <text x="380" y="495" font-family="sans-serif" font-size="13" fill="#f3f8ff">Cấu Trúc Dữ Liệu &amp; Giải Thuật</text>
+  <text x="640" y="495" font-family="sans-serif" font-size="12" fill="#cfdcec">Giáo trình</text>
+  <text x="795" y="495" font-family="sans-serif" font-size="13" fill="#7cc8ff" font-weight="700">160,000₫</text>
+</svg>

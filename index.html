@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dương Thành Phát — Full Stack &amp; .NET Developer</title>
+  <meta name="description" content="Trang giới thiệu cá nhân (CV / Portfolio) của Dương Thành Phát — Sinh viên Công nghệ Thông tin tại HUIT. Các đồ án môn học: PhoneStore Pro (ASP.NET MVC), Quản lý Nhà sách (WPF), Quản lý Bán Bánh Mì (SQL Server RBAC), Financial Manager (Python), Từ điển Anh–Việt (Cây AVL), FatStore." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="spatial">
+  <a class="skip-link" href="#main" data-i18n="skip">Bỏ qua đến nội dung chính</a>
+
+  <!-- Fixed 3D Space Canvas Backdrop -->
+  <div class="world" aria-hidden="true">
+    <canvas id="space-canvas"></canvas>
+    <div class="world-veil"></div>
+  </div>
+
+  <!-- Pointer Halo & Dot -->
+  <div class="pointer-layer" aria-hidden="true">
+    <b id="pointer-glow"></b>
+    <i id="pointer-dot"></i>
+  </div>
+
+  <!-- Floating Glassmorphic Header -->
+  <header class="site-header" id="site-header">
+    <div class="site-bar">
+      <a class="wordmark" href="#top" aria-label="th4nkf4t296 home">th4nkf4t296</a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Điều hướng chính">
+        <a href="#work" data-nav="work" data-i18n="nav_work">Đồ án nổi bật</a>
+        <a href="#projects" data-nav="projects" data-i18n="nav_projects">Đồ án môn học</a>
+        <a href="#expertise" data-nav="expertise" data-i18n="nav_skills">Kỹ năng</a>
+        <a href="#about" data-nav="about" data-i18n="nav_about">Về tôi</a>
+        <a href="#contact" data-nav="contact" data-i18n="nav_contact">Liên hệ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="locale-btn" id="lang-toggle" aria-label="Switch language">English</button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Mở menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+
+      <div class="site-progress" id="site-progress" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. HERO -->
+    <section id="top" class="hero wrap">
+      <div class="hero-copy">
+        <h1 class="hero-title">
+          <span class="line-mask"><span class="line-text">Dương Thành Phát</span></span>
+        </h1>
+        <p class="hero-role" data-i18n="hero_role">Sinh viên CNTT · Full Stack &amp; .NET Developer</p>
+        <p class="profile-summary" data-i18n="hero_summary">
+          Mình là sinh viên năm ba ngành Công nghệ Thông tin tại Trường Đại học Công Thương TP.HCM (HUIT). Mình tập trung xây dựng các ứng dụng web ASP.NET MVC, phần mềm desktop WPF, và hệ thống cơ sở dữ liệu SQL Server có cấu trúc rõ ràng, dễ bảo trì và giải quyết bài toán thực tế.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#work" class="button-primary" data-i18n="hero_cta_primary">Khám phá đồ án nổi bật</a>
+          <a href="https://github.com/th4nkf4t296" target="_blank" rel="noopener noreferrer" class="text-link" data-i18n="hero_cta_secondary">Xem GitHub (@th4nkf4t296)</a>
+        </div>
+
+        <dl class="hero-facts">
+          <div>
+            <dt data-i18n="fact_school_label">Trường học</dt>
+            <dd data-i18n="fact_school_val">ĐH Công Thương TP.HCM (HUIT)</dd>
+          </div>
+          <div>
+            <dt data-i18n="fact_major_label">Chuyên ngành</dt>
+            <dd data-i18n="fact_major_val">Công nghệ Thông tin · 2024–2028</dd>
+          </div>
+          <div>
+            <dt data-i18n="fact_tech_label">Công nghệ chính</dt>
+            <dd>C# / ASP.NET MVC, WPF, SQL Server, Python, JS</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 2. SELECTED WORK (Featured Exhibits) -->
+    <section id="work" class="exhibits">
+      <div class="exhibit-track" id="exhibit-track">
+        <div class="exhibit-stage wrap">
+          <div class="exhibit-head">
+            <h2 class="section-title" data-i18n="work_title">Đồ án nổi bật</h2>
+            <p class="section-sub" data-i18n="work_sub">Ba đồ án tiêu biểu thể hiện khả năng xây dựng full-stack web, ứng dụng desktop và thiết kế cơ sở dữ liệu.</p>
+          </div>
+
+          <div class="exhibit-viewport">
+            <!-- Exhibit 1: PhoneStore Pro -->
+            <article class="exhibit is-active" data-exhibit="0">
+              <div class="exhibit-info">
+                <p class="exhibit-kicker" data-i18n="ex1_kicker">E-commerce &amp; Quản trị · Lập trình Web (Nhóm 7 — Nhóm trưởng)</p>
+                <h3>PhoneStore Pro</h3>
+                <p class="exhibit-desc" data-i18n="ex1_desc">
+                  Hệ thống quản lý &amp; bán điện thoại di động ASP.NET MVC 5 kèm RESTful Web API, mô hình sản phẩm 3D (.glb), giỏ hàng AJAX, thanh toán VietQR, xác thực OTP Gmail và trợ lý AI Gemini. Đã rà soát và sửa triệt để lỗi thêm/sửa sản phẩm phía Admin.
+                </p>
+                <div class="exhibit-actions">
+                  <button type="button" class="button-quiet" data-open-case="phonestore" data-i18n="btn_case">Xem chi tiết đồ án</button>
+                  <a href="https://github.com/th4nkf4t296/PhoneStorePro-Nhom7" target="_blank" rel="noopener noreferrer" class="text-link" data-i18n="btn_github">Mã nguồn GitHub ↗</a>
+                </div>
+              </div>
+              <div class="exhibit-visual">
+                <div class="frame-shot phonestore-mockup">
+                  <div class="mock-topbar">
+                    <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                    <span class="mock-title">PhoneStore Pro — ASP.NET MVC 5 · Web API · 3D</span>
+                  </div>
+                  <div class="mock-body">
+                    <div class="mock-hero-row">
+                      <div>
+                        <span class="mock-badge">FLAGSHIP 2026</span>
+                        <h4>PhoneStore Pro</h4>
+                        <p>Tìm kiếm không dấu · So sánh · 3D .GLB · Gemini AI</p>
+                        <div class="mock-stats">
+                          <span><strong>MVC 5</strong><small>EF6 + SQL</small></span>
+                          <span><strong>VietQR</strong><small>OTP Gmail</small></span>
+                          <span><strong>Admin</strong><small>CRUD Fixed</small></span>
+                        </div>
+                      </div>
+                      <div class="mock-phones">
+                        <img src="assets/projects/iphone-18-pro-max.png" alt="iPhone 18 Pro Max" class="phone-main" loading="lazy" />
+                        <img src="assets/projects/samsung-galaxy-s24-ultra.png" alt="Samsung Galaxy S24 Ultra" class="phone-side" loading="lazy" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Exhibit 2: Quan Ly Nha Sach -->
+            <article class="exhibit" data-exhibit="1">
+              <div class="exhibit-info">
+                <p class="exhibit-kicker" data-i18n="ex2_kicker">Desktop App · Công nghệ .NET (Nhóm 6)</p>
+                <h3 data-i18n="ex2_title">Quản Lý Nhà Sách</h3>
+                <p class="exhibit-desc" data-i18n="ex2_desc">
+                  Phần mềm desktop C# WPF kết nối SQL Server qua Entity Framework 6, hỗ trợ phân quyền 3 vai trò (Admin, Nhân viên bán hàng, Thủ kho), lập hóa đơn bán/nhập và xuất báo cáo Crystal Reports.
+                </p>
+                <div class="exhibit-actions">
+                  <button type="button" class="button-quiet" data-open-case="nhasach" data-i18n="btn_case">Xem chi tiết đồ án</button>
+                  <a href="https://github.com/th4nkf4t296/QuanLyNhaSach-Nhom6" target="_blank" rel="noopener noreferrer" class="text-link" data-i18n="btn_github">Mã nguồn GitHub ↗</a>
+                </div>
+              </div>
+              <div class="exhibit-visual">
+                <div class="frame-shot">
+                  <img src="assets/nhasach-preview.svg" alt="Giao diện phần mềm Quản Lý Nhà Sách WPF" loading="lazy" />
+                </div>
+              </div>
+            </article>
+
+            <!-- Exhibit 3: Quan Ly Ban Banh Mi -->
+            <article class="exhibit" data-exhibit="2">
+              <div class="exhibit-info">
+                <p class="exhibit-kicker" data-i18n="ex3_kicker">Cơ sở dữ liệu · Hệ Quản Trị CSDL (Nhóm 14)</p>
+                <h3 data-i18n="ex3_title">Quản Lý Bán Bánh Mì (RBAC)</h3>
+                <p class="exhibit-desc" data-i18n="ex3_desc">
+                  Hệ thống bán hàng &amp; kho tích hợp bảo mật RBAC 3 tầng ngay trên SQL Server (`db_owner`, `Role_BanHang`, `Role_ThuKho`), Stored Procedures, Triggers tự động trừ tồn kho và giao diện C# WPF MVVM.
+                </p>
+                <div class="exhibit-actions">
+                  <button type="button" class="button-quiet" data-open-case="banhmi" data-i18n="btn_case">Xem chi tiết đồ án</button>
+                  <a href="https://github.com/th4nkf4t296/QuanLyBanBanhMi-HQTCSDL" target="_blank" rel="noopener noreferrer" class="text-link" data-i18n="btn_github">Mã nguồn GitHub ↗</a>
+                </div>
+              </div>
+              <div class="exhibit-visual">
+                <div class="frame-shot">
+                  <img src="assets/banhmi-preview.svg" alt="Kiến trúc RBAC 3 tầng Hệ thống Quản Lý Bán Bánh Mì" loading="lazy" />
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="exhibit-nav" role="tablist" aria-label="Chọn đồ án nổi bật">
+            <button type="button" class="exhibit-dot is-active" data-goto-exhibit="0" role="tab" aria-selected="true">
+              <span>01</span> PhoneStore Pro
+            </button>
+            <button type="button" class="exhibit-dot" data-goto-exhibit="1" role="tab" aria-selected="false">
+              <span>02</span> <em data-i18n="tab_nhasach">Nhà Sách WPF</em>
+            </button>
+            <button type="button" class="exhibit-dot" data-goto-exhibit="2" role="tab" aria-selected="false">
+              <span>03</span> <em data-i18n="tab_banhmi">Bánh Mì RBAC</em>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ALL COURSE PROJECTS (Sticky Left Editorial Stack) -->
+    <section id="projects" class="experience wrap">
+      <div class="experience-grid">
+        <aside class="experience-side">
+          <h2 class="section-title" data-i18n="proj_title">Đồ án môn học</h2>
+          <p class="side-org">Trường Đại học Công Thương TP.HCM (HUIT)</p>
+          <p class="side-role" data-i18n="proj_role">Khoa Công nghệ Thông tin · Lớp 15DHTH03</p>
+          <p class="side-period" data-i18n="proj_period">2024 — Hiện tại</p>
+          <p class="side-summary" data-i18n="proj_summary">
+            Tổng hợp 6 đồ án môn học đã hoàn thiện từ năm nhất đến năm ba, trải dài từ cấu trúc dữ liệu C++, ứng dụng Python, thiết kế web tĩnh cho tới hệ thống SQL Server và ASP.NET MVC full-stack. Tất cả mã nguồn đều đã làm sạch và công khai trên GitHub.
+          </p>
+          <a href="https://github.com/th4nkf4t296?tab=repositories" target="_blank" rel="noopener noreferrer" class="text-link" data-i18n="proj_all_link">Mở tất cả repository ↗</a>
+        </aside>
+
+        <div class="stories">
+          <!-- Story 1 -->
+          <article class="story">
+            <div class="story-media phonestore-mini">
+              <div class="mini-phones">
+                <img src="assets/projects/iphone-16-pro-max.png" alt="iPhone 16 Pro Max" loading="lazy" />
+                <img src="assets/projects/iphone-18-pro-max.png" alt="iPhone 18 Pro Max" loading="lazy" />
+                <img src="assets/projects/iphone-duo.png" alt="iPhone Duo Concept" loading="lazy" />
+              </div>
+              <span class="mini-caption">PhoneStore Pro · ASP.NET MVC 5 &amp; Admin Dashboard</span>
+            </div>
+            <div class="story-head">
+              <p class="story-kicker" data-i18n="st1_kicker">Lập trình Web · Đồ án nhóm 7 (Nhóm trưởng)</p>
+              <h3>PhoneStore Pro — Website Quản Lý &amp; Bán Điện Thoại</h3>
+            </div>
+            <p class="story-summary" data-i18n="st1_summary">
+              Website thương mại điện tử và quản trị cửa hàng điện thoại hoàn chỉnh, tích hợp RESTful Web API, mô hình 3D xoay 360°, trợ lý ảo AI và quy trình đặt hàng – xác thực OTP qua Gmail.
+            </p>
+            <dl class="story-parts">
+              <div>
+                <dt data-i18n="st1_p1_t">Phía người dùng</dt>
+                <dd data-i18n="st1_p1_d">Tìm kiếm không dấu, lọc đa tiêu chí, so sánh máy, xem 3D `.glb`, giỏ hàng AJAX &amp; VietQR.</dd>
+              </div>
+              <div>
+                <dt data-i18n="st1_p2_t">Quản trị Admin</dt>
+                <dd data-i18n="st1_p2_d">Biểu đồ doanh thu đa chỉ số, CRUD sản phẩm/loại/hãng/đơn hàng, in hóa đơn &amp; phân quyền.</dd>
+              </div>
+              <div>
+                <dt data-i18n="st1_p3_t">Bản sửa lỗi Admin</dt>
+                <dd data-i18n="st1_p3_d">Khắc phục lỗi `NgayTao`, `HinhChinh` rỗng, `CK_SanPham_GiaBan`, cắt chuỗi `TenMau` &amp; thêm kiểm tra EF.</dd>
+              </div>
+            </dl>
+            <ul class="plain-list">
+              <li>C# / ASP.NET MVC 5</li>
+              <li>Entity Framework 6</li>
+              <li>SQL Server</li>
+              <li>RESTful Web API</li>
+              <li>3D .GLB</li>
+              <li>Gemini AI</li>
+            </ul>
+            <div class="story-footer">
+              <a href="https://github.com/th4nkf4t296/PhoneStorePro-Nhom7" target="_blank" rel="noopener noreferrer" class="text-link">github.com/th4nkf4t296/PhoneStorePro-Nhom7 ↗</a>
+            </div>
+          </article>
+
+          <!-- Story 2 -->
+          <article class="story">
+            <div class="story-media">
+              <img src="assets/nhasach-preview.svg" alt="Phần mềm Quản Lý Nhà Sách" loading="lazy" />
+            </div>
+            <div class="story-head">
+              <p class="story-kicker" data-i18n="st2_kicker">Công nghệ .NET · Nhóm 6</p>
+              <h3 data-i18n="st2_title">Phần Mềm Quản Lý Nhà Sách</h3>
+            </div>
+            <p class="story-summary" data-i18n="st2_summary">
+              Ứng dụng desktop C# WPF quản lý nghiệp vụ bán sách, nhập kho, danh mục sách/NXB/nhà cung cấp và thống kê doanh thu định kỳ.
+            </p>
+            <dl class="story-parts">
+              <div>
+                <dt data-i18n="st2_p1_t">Phân quyền vai trò</dt>
+                <dd data-i18n="st2_p1_d">Đăng nhập tách biệt Admin, Nhân viên bán hàng và Nhân viên thủ kho.</dd>
+              </div>
+              <div>
+                <dt data-i18n="st2_p2_t">Bán &amp; Nhập kho</dt>
+                <dd data-i18n="st2_p2_d">Lập hóa đơn bán, hóa đơn nhập kèm chi tiết và tính tổng tiền tự động.</dd>
+              </div>
+              <div>
+                <dt data-i18n="st2_p3_t">Báo cáo thống kê</dt>
+                <dd data-i18n="st2_p3_d">Xuất báo cáo chuyên nghiệp trực tiếp từ SQL Server bằng Crystal Reports.</dd>
+              </div>
+            </dl>
+            <ul class="plain-list">
+              <li>C#</li>
+              <li>WPF / XAML</li>
+              <li>Entity Framework 6</li>
+              <li>SQL Server</li>
+              <li>Crystal Reports</li>
+            </ul>
+            <div class="story-footer">
+              <a href="https://github.com/th4nkf4t296/QuanLyNhaSach-Nhom6" target="_blank" rel="noopener noreferrer" class="text-link">github.com/th4nkf4t296/QuanLyNhaSach-Nhom6 ↗</a>
+            </div>
+          </article>
+
+          <!-- Story 3 -->
+          <article class="story">
+            <div class="story-media">
+              <img src="assets/banhmi-preview.svg" alt="Hệ thống Quản Lý Bán Bánh Mì RBAC" loading="lazy" />
+            </div>
+            <div class="story-head">
+              <p class="story-kicker" data-i18n="st3_kicker">Hệ Quản Trị CSDL · Nhóm 14</p>
+              <h3 data-i18n="st3_title">Hệ Thống Quản Lý Bán Bánh Mì</h3>
+            </div>
+            <p class="story-summary" data-i18n="st3_summary">
+              Đề tài tập trung sâu vào thiết kế, ràng buộc toàn vẹn và bảo mật dữ liệu tại tầng SQL Server, kết nối ứng dụng WPF theo kiến trúc MVVM.
+            </p>
+            <dl class="story-parts">
+              <div>
+                <dt data-i18n="st3_p1_t">RBAC 3 tầng</dt>
+                <dd data-i18n="st3_p1_d">Thiết lập Login/User/Role SQL Server (`db_owner`, `Role_BanHang`, `Role_ThuKho`).</dd>
+              </div>
+              <div>
+                <dt data-i18n="st3_p2_t">T-SQL nghiệp vụ</dt>
+                <dd data-i18n="st3_p2_d">Cài đặt Stored Procedures, Triggers cập nhật tồn kho và Views thống kê.</dd>
+              </div>
+              <div>
+                <dt data-i18n="st3_p3_t">Ứng dụng WPF</dt>
+                <dd data-i18n="st3_p3_d">Tách bạch View/ViewModel/Model dễ mở rộng cho màn hình bán hàng &amp; nhập kho.</dd>
+              </div>
+            </dl>
+            <ul class="plain-list">
+              <li>SQL Server</li>
+              <li>T-SQL &amp; RBAC</li>
+              <li>Triggers &amp; SP</li>
+              <li>C# WPF</li>
+              <li>MVVM</li>
+            </ul>
+            <div class="story-footer">
+              <a href="https://github.com/th4nkf4t296/QuanLyBanBanhMi-HQTCSDL" target="_blank" rel="noopener noreferrer" class="text-link">github.com/th4nkf4t296/QuanLyBanBanhMi-HQTCSDL ↗</a>
+            </div>
+          </article>
+
+          <!-- Story 4 -->
+          <article class="story">
+            <div class="story-media">
+              <img src="assets/taichinh-preview.svg" alt="Financial Manager Python" loading="lazy" />
+            </div>
+            <div class="story-head">
+              <p class="story-kicker" data-i18n="st4_kicker">Lập trình Python · Nhóm 3 (Nhóm trưởng)</p>
+              <h3 data-i18n="st4_title">Financial Manager — Quản Lý Tài Chính Cá Nhân</h3>
+            </div>
+            <p class="story-summary" data-i18n="st4_summary">
+              Ứng dụng desktop Python sử dụng Tkinter giúp theo dõi thu chi cá nhân, tự động đồng bộ tỷ giá USD/VND từ Internet và sao lưu dữ liệu JSON an toàn.
+            </p>
+            <dl class="story-parts">
+              <div>
+                <dt data-i18n="st4_p1_t">Giao diện Dashboard</dt>
+                <dd data-i18n="st4_p1_d">Thiết kế layout Tkinter, custom style/button và bảng Treeview tính tổng thu/chi.</dd>
+              </div>
+              <div>
+                <dt data-i18n="st4_p2_t">Tỷ giá realtime</dt>
+                <dd data-i18n="st4_p2_d">Gọi API qua `requests` để cập nhật tỷ giá USD/VND mới nhất khi khởi chạy.</dd>
+              </div>
+              <div>
+                <dt data-i18n="st4_p3_t">Phân quyền &amp; Backup</dt>
+                <dd data-i18n="st4_p3_d">Hỗ trợ tài khoản Admin/User và tự động sao lưu file JSON mỗi khi thay đổi.</dd>
+              </div>
+            </dl>
+            <ul class="plain-list">
+              <li>Python</li>
+              <li>Tkinter GUI</li>
+              <li>JSON Storage</li>
+              <li>REST API (requests)</li>
+              <li>PyInstaller (.exe)</li>
+            </ul>
+            <div class="story-footer">
+              <a href="https://github.com/th4nkf4t296/QuanLyTaiChinhCaNhan-Python" target="_blank" rel="noopener noreferrer" class="text-link">github.com/th4nkf4t296/QuanLyTaiChinhCaNhan-Python ↗</a>
+            </div>
+          </article>
+
+          <!-- Story 5 -->
+          <article class="story">
+            <div class="story-media">
+              <img src="assets/avl-preview.svg" alt="Từ điển Anh-Việt sử dụng Cây AVL" loading="lazy" />
+            </div>
+            <div class="story-head">
+              <p class="story-kicker" data-i18n="st5_kicker">Cấu trúc Dữ liệu &amp; Giải thuật · C++</p>
+              <h3 data-i18n="st5_title">Từ Điển Anh–Việt ứng dụng Cây AVL</h3>
+            </div>
+            <p class="story-summary" data-i18n="st5_summary">
+              Chương trình từ điển Anh–Việt trên C++ sử dụng cây tìm kiếm nhị phân tự cân bằng AVL đảm bảo tốc độ tra cứu, thêm và xóa ổn định O(log n).
+            </p>
+            <dl class="story-parts">
+              <div>
+                <dt data-i18n="st5_p1_t">Cân bằng tự động</dt>
+                <dd data-i18n="st5_p1_d">Cài đặt đầy đủ 4 phép quay LL, RR, LR, RL duy trì hệ số cân bằng [-1, 1].</dd>
+              </div>
+              <div>
+                <dt data-i18n="st5_p2_t">Xử lý từ điển</dt>
+                <dd data-i18n="st5_p2_d">Đọc/ghi dữ liệu `dic.txt`, chuẩn hóa chuỗi nhập và hỗ trợ CRUD từ vựng.</dd>
+              </div>
+              <div>
+                <dt data-i18n="st5_p3_t">Hiệu năng ổn định</dt>
+                <dd data-i18n="st5_p3_d">Tránh suy biến cây nhị phân thành danh sách liên kết khi nạp dữ liệu đã sắp xếp.</dd>
+              </div>
+            </dl>
+            <ul class="plain-list">
+              <li>C++</li>
+              <li>AVL Tree</li>
+              <li>Balanced BST</li>
+              <li>File I/O</li>
+              <li>O(log n)</li>
+            </ul>
+            <div class="story-footer">
+              <a href="https://github.com/th4nkf4t296/TuDienAnhViet-CayAVL" target="_blank" rel="noopener noreferrer" class="text-link">github.com/th4nkf4t296/TuDienAnhViet-CayAVL ↗</a>
+            </div>
+          </article>
+
+          <!-- Story 6 -->
+          <article class="story">
+            <div class="story-media">
+              <img src="assets/fatstore-preview.svg" alt="FatStore Game Store Website" loading="lazy" />
+            </div>
+            <div class="story-head">
+              <p class="story-kicker" data-i18n="st6_kicker">Thiết kế Web · HTML5 &amp; CSS3</p>
+              <h3 data-i18n="st6_title">FatStore — Website Cửa Hàng Game</h3>
+            </div>
+            <p class="story-summary" data-i18n="st6_summary">
+              Website cửa hàng game phong cách hiện đại với trang chủ showcase, danh mục sản phẩm, các trang chi tiết riêng cho từng tựa game và giao diện đăng nhập/đăng ký.
+            </p>
+            <dl class="story-parts">
+              <div>
+                <dt data-i18n="st6_p1_t">Layout &amp; Responsive</dt>
+                <dd data-i18n="st6_p1_d">Thiết kế hoàn toàn bằng HTML5 ngữ nghĩa và CSS3 thuần hiển thị gọn trên nhiều màn hình.</dd>
+              </div>
+              <div>
+                <dt data-i18n="st6_p2_t">Trang chi tiết game</dt>
+                <dd data-i18n="st6_p2_d">Xây dựng 6 trang chi tiết riêng (Cyberpunk 2077, Elden Ring, RDR2, God of War, GTA V, Witcher 3).</dd>
+              </div>
+              <div>
+                <dt data-i18n="st6_p3_t">Luồng trang đầy đủ</dt>
+                <dd data-i18n="st6_p3_d">Điều hướng liền mạch giữa Trang chủ, Sản phẩm, Giới thiệu, Đăng nhập &amp; Đăng ký.</dd>
+              </div>
+            </dl>
+            <ul class="plain-list">
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>Responsive UI</li>
+              <li>Static Web</li>
+            </ul>
+            <div class="story-footer">
+              <a href="https://github.com/th4nkf4t296/FatStore-GameStore-Web" target="_blank" rel="noopener noreferrer" class="text-link">github.com/th4nkf4t296/FatStore-GameStore-Web ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TECHNICAL CAPABILITIES -->
+    <section id="expertise" class="stack">
+      <div class="stack-stage wrap">
+        <svg class="stack-beams" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 480 150 C 720 150, 780 280, 1080 280" stroke="#5b8cff" stroke-opacity="0.28" stroke-width="1.5" fill="none" />
+          <path d="M 480 300 C 700 300, 820 300, 1080 295" stroke="#7cc8ff" stroke-opacity="0.35" stroke-width="1.5" fill="none" />
+          <path d="M 480 450 C 720 450, 800 330, 1080 310" stroke="#5b8cff" stroke-opacity="0.28" stroke-width="1.5" fill="none" />
+        </svg>
+
+        <div class="stack-copy">
+          <h2 class="section-title" data-i18n="skills_title">Kỹ năng kỹ thuật</h2>
+
+          <div class="stack-layers">
+            <div class="stack-layer is-active" data-stack="0">
+              <h3 data-i18n="sk1_title">Frontend &amp; Giao diện</h3>
+              <ul class="plain-list">
+                <li>HTML5 / CSS3</li>
+                <li>JavaScript</li>
+                <li>Bootstrap 5</li>
+                <li>WPF / XAML</li>
+                <li>Model-Viewer 3D</li>
+                <li>Flutter (Dart)</li>
+              </ul>
+            </div>
+
+            <div class="stack-layer" data-stack="1">
+              <h3 data-i18n="sk2_title">Backend &amp; Cơ sở dữ liệu</h3>
+              <ul class="plain-list">
+                <li>C# / .NET</li>
+                <li>ASP.NET MVC 5</li>
+                <li>ASP.NET Web API</li>
+                <li>Entity Framework 6</li>
+                <li>SQL Server (T-SQL, RBAC)</li>
+                <li>Python</li>
+              </ul>
+            </div>
+
+            <div class="stack-layer" data-stack="2">
+              <h3 data-i18n="sk3_title">Thuật toán &amp; Công cụ</h3>
+              <ul class="plain-list">
+                <li>C / C++ (AVL Tree)</li>
+                <li>Git / GitHub</li>
+                <li>Visual Studio</li>
+                <li>VS Code</li>
+                <li>RESTful API</li>
+                <li>Crystal Reports</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- [PLACEHOLDER] Khu vực Cuộc thi, Giải thưởng & Bằng cấp sẽ được bổ sung sau -->
+
+    <!-- 5. ABOUT ME -->
+    <section id="about" class="about wrap">
+      <div class="about-grid">
+        <div class="about-copy">
+          <h2 class="section-title" data-i18n="about_title">Về tôi</h2>
+          <p data-i18n="about_p1">
+            Mình là sinh viên năm ba ngành Công nghệ Thông tin tại Trường Đại học Công Thương TP.HCM (HUIT). Mình thích việc kết nối đầy đủ các lớp của một sản phẩm — từ giao diện người dùng rõ ràng, logic xử lý phía backend, cho tới thiết kế cơ sở dữ liệu chặt chẽ và bảo mật.
+          </p>
+          <p data-i18n="about_p2">
+            Hiện tại mình đang hướng tới cơ hội thực tập Full Stack / .NET / Web Developer để đóng góp vào sản phẩm thực tế, học hỏi quy trình làm việc chuyên nghiệp và hoàn thiện kỹ năng mỗi ngày. Các thành tích, cuộc thi và chứng chỉ sẽ được mình cập nhật thêm trong thời gian tới.
+          </p>
+
+          <dl class="about-facts">
+            <div>
+              <dt>HUIT</dt>
+              <dd data-i18n="about_fact1">Công nghệ Thông tin, 2024–2028</dd>
+            </div>
+            <div>
+              <dt>6+</dt>
+              <dd data-i18n="about_fact2">Đồ án môn học trên GitHub</dd>
+            </div>
+          </dl>
+
+          <a href="https://github.com/th4nkf4t296" target="_blank" rel="noopener noreferrer" class="text-link" data-i18n="about_link">Xem kho mã nguồn trên GitHub ↗</a>
+        </div>
+
+        <figure class="about-portrait">
+          <div class="portrait-frame">
+            <img
+              src="https://avatars.githubusercontent.com/u/204475238?v=4"
+              alt="Ảnh đại diện Dương Thành Phát"
+              id="portrait-img"
+              loading="lazy"
+            />
+            <div class="portrait-fallback" id="portrait-fallback" hidden>DTP</div>
+          </div>
+          <figcaption data-i18n="about_caption">Dương Thành Phát — Sinh viên CNTT, HUIT</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT & FOOTER -->
+    <section id="contact" class="contact wrap">
+      <div class="contact-grid">
+        <h2 class="contact-title" data-i18n="contact_title">Liên hệ</h2>
+        <p class="contact-status" data-i18n="contact_status">Sẵn sàng cho cơ hội thực tập &amp; hợp tác dự án tại TP. Hồ Chí Minh, Việt Nam.</p>
+        <a class="contact-email" href="mailto:thanhphat9610@gmail.com">thanhphat9610@gmail.com</a>
+
+        <div class="contact-links">
+          <a href="https://github.com/th4nkf4t296" target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a>
+          <a href="https://github.com/th4nkf4t296/PhoneStorePro-Nhom7" target="_blank" rel="noopener noreferrer" class="text-link">PhoneStore Pro</a>
+          <a href="https://github.com/th4nkf4t296?tab=repositories" target="_blank" rel="noopener noreferrer" class="text-link" data-i18n="contact_all_repos">Tất cả đồ án</a>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <p>© 2026 Dương Thành Phát</p>
+        <a href="#top" class="text-link" data-i18n="back_to_top">Về đầu trang ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Project Case Detail Modal -->
+  <dialog class="case-dialog" id="case-dialog" aria-labelledby="case-title">
+    <div class="case-panel">
+      <div class="case-head">
+        <div>
+          <p class="case-kicker" id="case-kicker"></p>
+          <h3 id="case-title"></h3>
+        </div>
+        <button type="button" class="case-close" id="case-close" aria-label="Đóng">×</button>
+      </div>
+      <div class="case-body">
+        <p id="case-summary"></p>
+        <h4 data-i18n="modal_features">Điểm nổi bật kỹ thuật</h4>
+        <ul id="case-highlights"></ul>
+        <h4 data-i18n="modal_stack">Công nghệ sử dụng</h4>
+        <ul class="plain-list" id="case-tech"></ul>
+      </div>
+      <div class="case-foot">
+        <a id="case-repo-link" href="#" target="_blank" rel="noopener noreferrer" class="button-primary" data-i18n="modal_open_repo">Mở mã nguồn trên GitHub ↗</a>
+        <button type="button" class="button-quiet" id="case-close-btn" data-i18n="modal_close">Đóng</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

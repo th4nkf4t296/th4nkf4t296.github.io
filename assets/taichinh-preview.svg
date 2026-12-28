@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" fill="none">
+  <rect width="960" height="600" fill="#050a16"/>
+  <circle cx="800" cy="480" r="240" fill="#7cc8ff" fill-opacity="0.1"/>
+  <rect x="36" y="34" width="888" height="532" rx="14" fill="#0d1628" stroke="#27354f" stroke-width="2"/>
+  <rect x="36" y="34" width="888" height="44" rx="14" fill="#111a2d"/>
+  <rect x="36" y="64" width="888" height="14" fill="#111a2d"/>
+  <circle cx="64" cy="56" r="6" fill="#ff5f57"/>
+  <circle cx="84" cy="56" r="6" fill="#febc2e"/>
+  <circle cx="104" cy="56" r="6" fill="#28c840"/>
+  <text x="132" y="61" font-family="sans-serif" font-size="13" fill="#a5b6cc" font-weight="600">Financial Manager — Python · Tkinter GUI · JSON Realtime Rates</text>
+  <!-- Summary Cards -->
+  <rect x="64" y="104" width="260" height="106" rx="12" fill="#111a2d" stroke="#27354f"/>
+  <text x="88" y="136" font-family="sans-serif" font-size="12" fill="#a5b6cc">Tổng Thu Nhập</text>
+  <text x="88" y="178" font-family="sans-serif" font-size="28" fill="#5ce1b8" font-weight="700">+18,500,000₫</text>
+  <rect x="350" y="104" width="260" height="106" rx="12" fill="#111a2d" stroke="#27354f"/>
+  <text x="374" y="136" font-family="sans-serif" font-size="12" fill="#a5b6cc">Tổng Chi Tiêu</text>
+  <text x="374" y="178" font-family="sans-serif" font-size="28" fill="#ff8a9c" font-weight="700">-7,240,000₫</text>
+  <rect x="636" y="104" width="260" height="106" rx="12" fill="#111a2d" stroke="#7cc8ff" stroke-opacity="0.45"/>
+  <text x="660" y="136" font-family="sans-serif" font-size="12" fill="#a5b6cc">Tỷ giá USD/VND (API)</text>
+  <text x="660" y="178" font-family="sans-serif" font-size="28" fill="#7cc8ff" font-weight="700">1 USD = 25,410₫</text>
+  <!-- Left Input Form -->
+  <rect x="64" y="234" width="290" height="302" rx="12" fill="#111a2d" stroke="#27354f"/>
+  <text x="88" y="268" font-family="sans-serif" font-size="15" fill="#f3f8ff" font-weight="700">Thêm Giao Dịch Mới</text>
+  <rect x="88" y="290" width="242" height="38" rx="8" fill="#1a263f" stroke="#3c4d6e"/>
+  <text x="102" y="314" font-family="sans-serif" font-size="12" fill="#cfdcec">Loại: Chi tiêu / Thu nhập</text>
+  <rect x="88" y="342" width="242" height="38" rx="8" fill="#1a263f" stroke="#3c4d6e"/>
+  <text x="102" y="366" font-family="sans-serif" font-size="12" fill="#cfdcec">Số tiền: 250,000 VNĐ</text>
+  <rect x="88" y="394" width="242" height="38" rx="8" fill="#1a263f" stroke="#3c4d6e"/>
+  <text x="102" y="418" font-family="sans-serif" font-size="12" fill="#cfdcec">Danh mục: Học tập &amp; Sách</text>
+  <rect x="88" y="458" width="242" height="44" rx="22" fill="#7cc8ff"/>
+  <text x="209" y="485" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#04182b" font-weight="700">Lưu Giao Dịch + Backup JSON</text>
+  <!-- Right Treeview Table -->
+  <rect x="378" y="234" width="518" height="302" rx="12" fill="#111a2d" stroke="#27354f"/>
+  <text x="402" y="268" font-family="sans-serif" font-size="15" fill="#f3f8ff" font-weight="700">Lịch sử giao dịch (Treeview)</text>
+  <line x1="378" y1="290" x2="896" y2="290" stroke="#27354f"/>
+  <text x="402" y="328" font-family="sans-serif" font-size="12" fill="#cfdcec">28/12</text>
+  <text x="470" y="328" font-family="sans-serif" font-size="13" fill="#f3f8ff">Lương cộng tác viên tháng 12</text>
+  <text x="870" y="328" text-anchor="end" font-family="sans-serif" font-size="13" fill="#5ce1b8" font-weight="700">+8,500,000₫</text>
+  <rect x="394" y="346" width="486" height="44" rx="6" fill="#1a263f" fill-opacity="0.55"/>
+  <text x="402" y="373" font-family="sans-serif" font-size="12" fill="#cfdcec">25/12</text>
+  <text x="470" y="373" font-family="sans-serif" font-size="13" fill="#f3f8ff">Gia hạn tên miền &amp; học liệu</text>
+  <text x="870" y="373" text-anchor="end" font-family="sans-serif" font-size="13" fill="#ff8a9c" font-weight="700">-450,000₫</text>
+  <text x="402" y="423" font-family="sans-serif" font-size="12" fill="#cfdcec">20/12</text>
+  <text x="470" y="423" font-family="sans-serif" font-size="13" fill="#f3f8ff">Sinh hoạt &amp; ăn uống tuần 3</text>
+  <text x="870" y="423" text-anchor="end" font-family="sans-serif" font-size="13" fill="#ff8a9c" font-weight="700">-1,120,000₫</text>
+  <rect x="394" y="446" width="486" height="44" rx="6" fill="#1a263f" fill-opacity="0.4"/>
+  <text x="402" y="473" font-family="sans-serif" font-size="12" fill="#cfdcec">15/12</text>
+  <text x="470" y="473" font-family="sans-serif" font-size="13" fill="#f3f8ff">Học bổng khuyến khích kỳ I</text>
+  <text x="870" y="473" text-anchor="end" font-family="sans-serif" font-size="13" fill="#5ce1b8" font-weight="700">+10,000,000₫</text>
+</svg>
